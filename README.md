@@ -1,5 +1,5 @@
 # supabase-hello-world
-## `GET /api/diagnostics`
+## `GET /` (also `GET /api/diagnostics`)
 
 Returns JSON (non-secret) shaped as `{ "data": {...}, "checks": {...} }`. Always HTTP 200.
 

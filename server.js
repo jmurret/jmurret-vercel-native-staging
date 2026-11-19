@@ -257,7 +257,7 @@ async function handleDiagnostics(req, res) {
 
 const server = http.createServer(async (req, res) => {
   const path = req.url.split('?')[0];
-  if (path === '/api/diagnostics' && req.method === 'GET') {
+  if ((path === '/' || path === '/api/diagnostics') && req.method === 'GET') {
     try {
       await handleDiagnostics(req, res);
     } catch (error) {
@@ -307,8 +307,8 @@ const server = http.createServer(async (req, res) => {
       res.end(`<h1>Error</h1><p>${error.message}</p>`);
     }
   } else {
-    res.writeHead(200, { 'Content-Type': 'text/html' });
-    res.end('<h1>hhello    world!!!!1 wooo!!1!!</h1>');
+    res.writeHead(404, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ error: 'Not found' }));
   }
 });
 
