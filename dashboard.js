@@ -16,7 +16,6 @@ module.exports = `<!DOCTYPE html>
     header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
     h1 { font-size: 20px; margin: 0; }
     h2 { font-size: 15px; margin: 24px 0 8px; text-transform: uppercase; letter-spacing: .04em; color: #475569; }
-    button { padding: 6px 14px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; cursor: pointer; }
     .meta { color: #64748b; font-size: 13px; }
     .summary { display: flex; gap: 8px; flex-wrap: wrap; }
     .pill { padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
@@ -42,7 +41,6 @@ module.exports = `<!DOCTYPE html>
   <header>
     <h1>Supabase × Vercel secretless diagnostics</h1>
     <div class="summary" id="summary"></div>
-    <button id="refresh">Refresh</button>
     <span class="meta" id="meta"></span>
   </header>
   <main id="checks"><p class="meta">Loading…</p></main>
@@ -78,7 +76,6 @@ module.exports = `<!DOCTYPE html>
       const main = document.getElementById('checks');
       const summary = document.getElementById('summary');
       const meta = document.getElementById('meta');
-      main.replaceChildren(el('p', { className: 'meta', textContent: 'Loading…' }));
       try {
         const res = await fetch('/api/diagnostics', { cache: 'no-store', headers: { accept: 'application/json' } });
         const body = await res.json();
@@ -110,7 +107,6 @@ module.exports = `<!DOCTYPE html>
       }
     }
 
-    document.getElementById('refresh').addEventListener('click', load);
     load();
   </script>
 </body>
