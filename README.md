@@ -1,4 +1,4 @@
-# supabase-hello-world
+# supabase-vercel-secretless-daignostics
 ## `GET /`
 
 Returns JSON (non-secret) shaped as `{ "data": {...}, "checks": {...} }`. Always HTTP 200.
